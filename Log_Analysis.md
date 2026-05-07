@@ -74,6 +74,7 @@ index=<your_ssh_index> sourcetype=<your_ssh_sourcetype>
 Analyzing SSH log files using Splunk SIEM provides valuable insights into remote access to servers within a network. By monitoring SSH events, detecting anomalies, and correlating with other logs, organizations can enhance their security posture and protect against unauthorized access and potential security threats.
 
 
+
 ## DNS LOGS
 
 
@@ -119,6 +120,7 @@ index=* sourcetype=dns_sample fqdn="maliciousdomain.com"
 
 ## Conclusion
 Analyzing DNS log files using Splunk SIEM enables security professionals to detect and respond to potential security incidents effectively. By understanding DNS activity and identifying anomalies, organizations can enhance their overall security posture and protect against various cyber threats.
+
 
 
 ## FTP LOGS
@@ -173,6 +175,7 @@ Explanation:
 
 ## Conclusion
 Analyzing FTP log files using Splunk SIEM provides valuable insights into file transfer activities within a network. By monitoring FTP events, detecting anomalies, and correlating with other logs, organizations can enhance their security posture and protect against various cyber threats.
+
 
 
 ## HTTP LOGS
@@ -251,8 +254,8 @@ index=<your_http_index> sourcetype=<your_http_sourcetype>
 Analyzing FTP log files using Splunk SIEM provides valuable insights into file transfer activities within a network. By monitoring FTP events, detecting anomalies, and correlating with other logs, organizations can enhance their security posture and protect against various cyber threats.
 
 
-## SMTP LOGS
 
+## SMTP LOGS
 
 
 ## Steps to Analyze SMTP Log Files in Splunk SIEM
@@ -317,10 +320,9 @@ index=<your_smtp_index> sourcetype=<your_smtp_sourcetype>
 | timechart span=1d count by user
 ```
 
-
-
 ## Conclusion
 Analyzing SMTP log files with Splunk SIEM enhances network security by monitoring email traffic, detecting anomalies, and correlating data for threat detection. By leveraging Splunk's capabilities, organizations can proactively identify and respond to email-based threats, ensuring the integrity and confidentiality of their communications.
+
 
 
 ## DHCP LOGS
@@ -387,8 +389,6 @@ index=<your_dhcp_index> sourcetype=<your_dhcp_sourcetype>
 index=<your_dhcp_index> sourcetype=<your_dhcp_sourcetype>
 | timechart span=1d count by leased_ip
 ```
-
-
 
 ## Conclusion
 Analyzing DHCP log files using Splunk SIEM provides valuable insights into IP address assignment within a network. By monitoring DHCP events, detecting anomalies, and correlating with other logs, organizations can enhance their network management capabilities, troubleshoot issues, and improve overall network security.
