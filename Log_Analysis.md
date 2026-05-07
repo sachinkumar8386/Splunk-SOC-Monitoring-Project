@@ -1,35 +1,3 @@
-## Steps to Upload Sample Log Files to Splunk SIEM
-
-### 1. Prepare Sample Log Files
-- Ensure the log files contain relevant log events, including timestamps, source IP addresses, usernames, actions (login, logout), etc.
-- Save the sample log files in a directory accessible by the Splunk instance.
-
-### 2. Upload Log Files to Splunk
-- Log in to the Splunk web interface.
-- Navigate to **Settings** > **Add Data**.
-- Select **Upload** as the data input method.
-
-### 3. Choose File
-- Click on **Select File** and choose the sample log file you prepared earlier.
-
-### 4. Set Source Type
-- In the **Set Source Type** section, specify the source type for the uploaded log file.
-- Choose the appropriate source type for logs
-
-### 5. Review Settings
-- Review other settings such as index, host, and sourcetype.
-- Ensure the settings are configured correctly to match the sample log files.
-
-### 6. Click Upload
-- Once all settings are configured, click on the **Review** button.
-- Review the settings one final time to ensure accuracy.
-- Click **Submit** to upload the sample log file to Splunk.
-
-### 7. Verify Upload
-- After uploading, navigate to the search bar in the Splunk interface.
-- Run a search query to verify that the uploaded events are visible.
-
-
 ## SSH LOGS
 
 
@@ -105,41 +73,59 @@ index=<your_ssh_index> sourcetype=<your_ssh_sourcetype>
 ## Conclusion
 Analyzing SSH log files using Splunk SIEM provides valuable insights into remote access to servers within a network. By monitoring SSH events, detecting anomalies, and correlating with other logs, organizations can enhance their security posture and protect against unauthorized access and potential security threats.
 
+
 ## DNS LOGS
 
-## Steps to Upload Sample FTP Log Files to Splunk SIEM
 
-### 1. Prepare Sample FTP Log Files
-- Ensure the log files contain relevant FTP events, including timestamps, source IP, username, commands, filenames, etc.
-- Save the sample log files in a directory accessible by the Splunk instance.
+## Steps to Analyze DNS Log Files in Splunk SIEM
 
-### 2. Upload Log Files to Splunk
-- Log in to the Splunk web interface.
-- Navigate to **Settings** > **Add Data**.
-- Select **Upload** as the data input method.
+### 1. Search for DNS Events   
+- Open Splunk interface and navigate to the search bar.   
+- Enter the following search query to retrieve DNS events   
+```
+index=* sourcetype=dns_sample
+```
 
-### 3. Choose File
-- Click on **Select File** and choose the sample FTP log file you prepared earlier.
+### 2. Extract Relevant Fields
+- Identify key fields in DNS logs such as source IP, destination IP, domain name, query type, response code, etc.   
+- As mentioned below,  | regex _raw="(?i)\b(dns|domain|query|response|port 53)\b": This regex searches for common DNS-related keywords in the raw event data.
+- Example extraction command:
+```
+index=* sourcetype=dns_sample | regex _raw="(?i)\b(dns|domain|query|response|port 53)\b"
+```
 
-### 4. Set Source Type
-- In the **Set Source Type** section, specify the source type for the uploaded log file.
-- Choose the appropriate source type for FTP logs (e.g., `ftp` or a custom source type if applicable).
+### 3. Identify Anomalies
+- Look for unusual patterns or anomalies in DNS activity.
+- Example query to identify spikes
+```
+index=_* OR index=* sourcetype=dns_sample  | stats count by fqdn
+```
 
-### 5. Review Settings
-- Review other settings such as index, host, and sourcetype.
-- Ensure the settings are configured correctly to match the sample FTP log file.
+### 4. Find the top DNS sources
+- Use the top command to count the occurrences of each query type:   
+```
+index=* sourcetype=dns_sample | top fqdn, src_ip
+```
 
-### 6. Click Upload
-- Once all settings are configured, click on the **Review** button.
-- Review the settings one final time to ensure accuracy.
-- Click **Submit** to upload the sample FTP log file to Splunk.
 
-### 7. Verify Upload
-- After uploading, navigate to the search bar in the Splunk interface.
-- Run a search query to verify that the uploaded FTP events are visible.
+
+### 5. Investigate Suspicious Domains
+- Search for domains associated with known malicious activity or suspicious behavior.
+- Utilize threat intelligence feeds or reputation databases to identify malicious domains such virustotal.com
+- Example search for known malicious domains:
+```
+index=* sourcetype=dns_sample fqdn="maliciousdomain.com"
+```
+
+## Conclusion
+Analyzing DNS log files using Splunk SIEM enables security professionals to detect and respond to potential security incidents effectively. By understanding DNS activity and identifying anomalies, organizations can enhance their overall security posture and protect against various cyber threats.
+
+
+## FTP LOGS
 
 
 ## Steps to Analyze FTP Log Files in Splunk SIEM
+
 
 ### 1. Search for FTP Events   
 - Open Splunk interface and navigate to the search bar.
@@ -189,37 +175,7 @@ Explanation:
 Analyzing FTP log files using Splunk SIEM provides valuable insights into file transfer activities within a network. By monitoring FTP events, detecting anomalies, and correlating with other logs, organizations can enhance their security posture and protect against various cyber threats.
 
 
-## Steps to Upload Sample HTTP Log Files to Splunk SIEM
-
-### 1. Prepare Sample HTTP Log Files
-- Obtain sample [HTTP log files](https://www.secrepo.com/maccdc2012/http.log.gz) in a suitable format (e.g., text files).
-- Ensure the log files contain relevant HTTP events, including timestamps, request methods, URLs, response codes, user agents, etc.
-- Save the sample log files in a directory accessible by the Splunk instance.
-
-### 2. Upload Log Files to Splunk
-- Log in to the Splunk web interface.
-- Navigate to **Settings** > **Add Data**.
-- Select **Upload** as the data input method.
-
-### 3. Choose File
-- Click on **Select File** and choose the sample HTTP log file you prepared earlier.
-
-### 4. Set Source Type
-- In the **Set Source Type** section, specify the source type for the uploaded log file.
-- Choose the appropriate source type for HTTP logs (e.g., `access_combined` or a custom source type if applicable).
-
-### 5. Review Settings
-- Review other settings such as index, host, and sourcetype.
-- Ensure the settings are configured correctly to match the sample HTTP log file.
-
-### 6. Click Upload
-- Once all settings are configured, click on the **Review** button.
-- Review the settings one final time to ensure accuracy.
-- Click **Submit** to upload the sample HTTP log file to Splunk.
-
-### 7. Verify Upload
-- After uploading, navigate to the search bar in the Splunk interface.
-- Run a search query to verify that the uploaded HTTP events are visible.
+## HTTP LOGS
 
 
 ## Steps to Analyze HTTP Log Files in Splunk SIEM
@@ -297,37 +253,7 @@ Analyzing FTP log files using Splunk SIEM provides valuable insights into file t
 
 ## SMTP LOGS
 
-## Steps to Upload Sample SMTP Log Files to Splunk SIEM
 
-### 1. Prepare Sample SMTP Log Files
-- Obtain sample [SMTP log file](https://www.secrepo.com/maccdc2012/smtp.log.gz) in a suitable format (e.g., text files).
-- Ensure the log files contain relevant SMTP events, including timestamps, sender and recipient addresses, email subjects, etc.
-- Save the sample log files in a directory accessible by the Splunk instance.
-
-### 2. Upload Log Files to Splunk
-- Log in to the Splunk web interface.
-- Navigate to **Settings** > **Add Data**.
-- Select **Upload** as the data input method.
-
-### 3. Choose File
-- Click on **Select File** and choose the sample SMTP log file you prepared earlier.
-
-### 4. Set Source Type
-- In the **Set Source Type** section, specify the source type for the uploaded log file.
-- Choose the appropriate source type for SMTP logs (e.g., `mail` or a custom source type if applicable).
-
-### 5. Review Settings
-- Review other settings such as index, host, and sourcetype.
-- Ensure the settings are configured correctly to match the sample SMTP log file.
-
-### 6. Click Upload
-- Once all settings are configured, click on the **Review** button.
-- Review the settings one final time to ensure accuracy.
-- Click **Submit** to upload the sample SMTP log file to Splunk.
-
-### 7. Verify Upload
-- After uploading, navigate to the search bar in the Splunk interface.
-- Run a search query to verify that the uploaded SMTP events are visible.
 
 ## Steps to Analyze SMTP Log Files in Splunk SIEM
 
@@ -399,38 +325,6 @@ Analyzing SMTP log files with Splunk SIEM enhances network security by monitorin
 
 ## DHCP LOGS
 
-
-## Steps to Upload Sample DHCP Log Files to Splunk SIEM
-
-### 1. Prepare Sample DHCP Log Files
-- Obtain sample [DHCP log files](https://www.secrepo.com/maccdc2012/dhcp.log.gz) in a suitable format.
-- Ensure the log files contain relevant DHCP events, including timestamps, IP address assignments, lease durations, client identifiers, etc.
-- Save the sample log files in a directory accessible by the Splunk instance.
-
-### 2. Upload Log Files to Splunk
-- Log in to the Splunk web interface.
-- Navigate to **Settings** > **Add Data**.
-- Select **Upload** as the data input method.
-
-### 3. Choose File
-- Click on **Select File** and choose the sample DHCP log file you prepared earlier.
-
-### 4. Set Source Type
-- In the **Set Source Type** section, specify the source type for the uploaded log file.
-- Choose the appropriate source type for DHCP logs (e.g., `dhcpd` or a custom source type if applicable).
-
-### 5. Review Settings
-- Review other settings such as index, host, and sourcetype.
-- Ensure the settings are configured correctly to match the sample DHCP log file.
-
-### 6. Click Upload
-- Once all settings are configured, click on the **Review** button.
-- Review the settings one final time to ensure accuracy.
-- Click **Submit** to upload the sample DHCP log file to Splunk.
-
-### 7. Verify Upload
-- After uploading, navigate to the search bar in the Splunk interface.
-- Run a search query to verify that the uploaded DHCP events are visible.
 
 ## Steps to Analyze DHCP Log Files in Splunk SIEM
 
